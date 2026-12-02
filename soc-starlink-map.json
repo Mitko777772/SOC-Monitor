@@ -1,0 +1,1000 @@
+{
+ "title": "SOC Monitor – Starlink карта и качество",
+ "uid": "soc-starlink2",
+ "tags": [
+  "soc",
+  "starlink",
+  "elcome"
+ ],
+ "timezone": "browser",
+ "editable": true,
+ "refresh": "1m",
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "version": 2,
+ "panels": [
+  {
+   "type": "geomap",
+   "title": "🗺 Флот – приблизителни позиции (±10 км)",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 14,
+    "h": 16
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "map",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "ship",
+       "text": "ship",
+       "type": "string"
+      },
+      {
+       "selector": "lat",
+       "text": "lat",
+       "type": "number"
+      },
+      {
+       "selector": "lon",
+       "text": "lon",
+       "type": "number"
+      },
+      {
+       "selector": "on",
+       "text": "on",
+       "type": "number"
+      },
+      {
+       "selector": "status",
+       "text": "status",
+       "type": "string"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#F2495C",
+        "value": null
+       },
+       {
+        "color": "#73BF69",
+        "value": 1
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "view": {
+     "id": "fit",
+     "allLayers": true,
+     "padding": 8,
+     "lat": 41,
+     "lon": 29,
+     "zoom": 5
+    },
+    "controls": {
+     "showZoom": false,
+     "mouseWheelZoom": false,
+     "showAttribution": false
+    },
+    "basemap": {
+     "type": "default",
+     "name": "Карта",
+     "config": {}
+    },
+    "tooltip": {
+     "mode": "details"
+    },
+    "layers": [
+     {
+      "type": "markers",
+      "name": "Кораби",
+      "tooltip": true,
+      "location": {
+       "mode": "coords",
+       "latitude": "lat",
+       "longitude": "lon"
+      },
+      "config": {
+       "showLegend": false,
+       "style": {
+        "size": {
+         "fixed": 4
+        },
+        "opacity": 0.9,
+        "symbol": {
+         "mode": "fixed",
+         "fixed": "img/icons/marker/circle.svg"
+        },
+        "color": {
+         "field": "on",
+         "fixed": "#73BF69"
+        },
+        "text": {
+         "mode": "field",
+         "field": "ship",
+         "fixed": ""
+        },
+        "textConfig": {
+         "fontSize": 9,
+         "offsetY": -6,
+         "textAlign": "center",
+         "textBaseline": "bottom"
+        }
+       }
+      }
+     }
+    ]
+   },
+   "transformations": [],
+   "id": 1
+  },
+  {
+   "type": "bargauge",
+   "title": "⚠ Предупреждения по вид (брой кораби)",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 0,
+    "w": 10,
+    "h": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "alerts",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "type",
+       "text": "Вид",
+       "type": "string"
+      },
+      {
+       "selector": "n",
+       "text": "Брой",
+       "type": "number"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "min": 0,
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF9830"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "/^Брой$/",
+     "values": true
+    },
+    "orientation": "horizontal",
+    "displayMode": "basic",
+    "valueMode": "color",
+    "namePlacement": "left",
+    "showUnfilled": true,
+    "sizing": "auto",
+    "maxVizHeight": 24,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 15
+    }
+   },
+   "transformations": [],
+   "id": 2
+  },
+  {
+   "type": "table",
+   "title": "📈 Прогноза до края на цикъла (≥90% от квотата)",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 7,
+    "w": 10,
+    "h": 9
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "forecast",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "ship",
+       "text": "Кораб",
+       "type": "string"
+      },
+      {
+       "selector": "gb",
+       "text": "Сега",
+       "type": "number"
+      },
+      {
+       "selector": "fc_gb",
+       "text": "Прогноза",
+       "type": "number"
+      },
+      {
+       "selector": "limit",
+       "text": "Квота",
+       "type": "number"
+      },
+      {
+       "selector": "fc_pct",
+       "text": "%",
+       "type": "number"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#D8D9DA"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Кораб"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "left"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Сега"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "suffix: GB"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Прогноза"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "suffix: GB"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.width",
+        "value": 90
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Квота"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "suffix: GB"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.width",
+        "value": 80
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "%"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "percent"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.width",
+        "value": 70
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#FADE2A",
+           "value": null
+          },
+          {
+           "color": "#FF9830",
+           "value": 100
+          },
+          {
+           "color": "#F2495C",
+           "value": 130
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "indexByName": {
+       "Кораб": 0,
+       "Сега": 1,
+       "Прогноза": 2,
+       "Квота": 3,
+       "%": 4
+      }
+     }
+    }
+   ],
+   "id": 3
+  },
+  {
+   "type": "table",
+   "title": "📶 Най-слаба връзка (онлайн кораби)",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 16,
+    "w": 9,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "quality",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "ship",
+       "text": "Кораб",
+       "type": "string"
+      },
+      {
+       "selector": "signal",
+       "text": "Сигнал",
+       "type": "number"
+      },
+      {
+       "selector": "drop",
+       "text": "Загуба",
+       "type": "number"
+      },
+      {
+       "selector": "obstr",
+       "text": "Препятствия",
+       "type": "number"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#D8D9DA"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Кораб"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "left"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Сигнал"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "percentunit"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.width",
+        "value": 75
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#F2495C",
+           "value": null
+          },
+          {
+           "color": "#FADE2A",
+           "value": 0.5
+          },
+          {
+           "color": "#73BF69",
+           "value": 0.9
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Загуба"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "percentunit"
+       },
+       {
+        "id": "decimals",
+        "value": 1
+       },
+       {
+        "id": "custom.width",
+        "value": 75
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#73BF69",
+           "value": null
+          },
+          {
+           "color": "#FADE2A",
+           "value": 0.02
+          },
+          {
+           "color": "#F2495C",
+           "value": 0.1
+          }
+         ]
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Препятствия"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "percent"
+       },
+       {
+        "id": "decimals",
+        "value": 2
+       },
+       {
+        "id": "custom.width",
+        "value": 100
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#73BF69",
+           "value": null
+          },
+          {
+           "color": "#FADE2A",
+           "value": 1
+          },
+          {
+           "color": "#F2495C",
+           "value": 5
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": true,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "indexByName": {
+       "Кораб": 0,
+       "Сигнал": 1,
+       "Загуба": 2,
+       "Препятствия": 3
+      }
+     }
+    }
+   ],
+   "id": 4
+  },
+  {
+   "type": "table",
+   "title": "🔄 Последно рестартирани",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 9,
+    "y": 16,
+    "w": 5,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "restarts",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "ship",
+       "text": "Кораб",
+       "type": "string"
+      },
+      {
+       "selector": "uptime",
+       "text": "Работи от",
+       "type": "number"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     },
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#D8D9DA"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Кораб"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "left"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Работи от"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "unit",
+        "value": "dtdurations"
+       },
+       {
+        "id": "custom.width",
+        "value": 95
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#F2495C",
+           "value": null
+          },
+          {
+           "color": "#FADE2A",
+           "value": 3600
+          },
+          {
+           "color": "#73BF69",
+           "value": 86400
+          }
+         ]
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "indexByName": {
+       "Кораб": 0,
+       "Работи от": 1
+      }
+     }
+    }
+   ],
+   "id": 5
+  },
+  {
+   "type": "barchart",
+   "title": "📅 Дневно потребление на флота (GB)",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 14,
+    "y": 16,
+    "w": 10,
+    "h": 8
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "daily",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "day",
+       "text": "Ден",
+       "type": "string"
+      },
+      {
+       "selector": "gb",
+       "text": "GB",
+       "type": "number"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "suffix: GB",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     },
+     "custom": {
+      "fillOpacity": 80,
+      "lineWidth": 0,
+      "axisPlacement": "auto",
+      "axisSoftMin": 0
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "xField": "Ден",
+    "orientation": "vertical",
+    "barWidth": 0.8,
+    "groupWidth": 0.7,
+    "showValue": "never",
+    "stacking": "none",
+    "legend": {
+     "showLegend": false,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": []
+    },
+    "tooltip": {
+     "mode": "single",
+     "sort": "none"
+    },
+    "xTickLabelRotation": 0,
+    "xTickLabelSpacing": 60
+   },
+   "transformations": [],
+   "id": 6
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ }
+}

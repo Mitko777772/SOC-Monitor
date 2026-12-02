@@ -1,0 +1,2 @@
+# /etc/cron.d/soc-elcome
+*/5 * * * * root /usr/bin/python3 /usr/local/bin/elcome-live.py > /var/log/elcome-live.log 2>&1

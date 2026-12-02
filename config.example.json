@@ -1,0 +1,11 @@
+{
+  "chat_id": -1000000000000,
+  "tg_token": "",
+  "zbx_url": "http://192.168.10.50/zabbix/api_jsonrpc.php",
+  "zbx_token": "<Zabbix API token of a read-only user>",
+  "wz_url": "https://127.0.0.1:9200",
+  "wz_user": "socbot",
+  "wz_pass": "<password of the read-only indexer user>",
+  "elc_url": "http://192.168.10.50/soc/elcome-live.json",
+  "keep_seconds": 600
+}

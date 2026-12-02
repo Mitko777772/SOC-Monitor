@@ -1,0 +1,10 @@
+# /etc/grafana/provisioning/datasources/soc-infinity.yaml
+apiVersion: 1
+datasources:
+  - name: Infinity
+    type: yesoreyeram-infinity-datasource
+    uid: soc-infinity
+    editable: true
+    jsonData:
+      allowedHosts:
+        - http://127.0.0.1

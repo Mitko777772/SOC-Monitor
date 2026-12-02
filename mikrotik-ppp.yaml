@@ -1,0 +1,131 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+  - uuid: 88a5564d40564376bcbbba560d703f06
+    name: SOC
+  templates:
+  - uuid: d4619591ede7483a8c86b4dc037f9516
+    template: SOC MikroTik PPP
+    name: SOC MikroTik PPP връзки
+    description: 'Всички PPP secrets (L2TP/OVPN/PPTP) на рутера: онлайн от / офлайн от, през RouterOS REST API (само четене).'
+    groups:
+    - name: SOC
+    items:
+    - uuid: cdba69a7b00f4971a726535648174085
+      name: 'PPP: secrets (сурово)'
+      type: HTTP_AGENT
+      key: soc.ppp.secrets
+      delay: 1m
+      history: 1h
+      trends: '0'
+      value_type: TEXT
+      timeout: 20s
+      url: https://{HOST.CONN}/rest/ppp/secret
+      query_fields:
+      - name: .proplist
+        value: name,service,comment,disabled,last-logged-out
+      authtype: BASIC
+      username: '{$MT.API.USER}'
+      password: '{$MT.API.PASS}'
+      verify_peer: 'NO'
+      verify_host: 'NO'
+      tags:
+      - tag: component
+        value: vpn
+    - uuid: 60c7a8d77ed94c8da18d1c0ce51ab6d3
+      name: 'PPP: активни (сурово)'
+      type: HTTP_AGENT
+      key: soc.ppp.active
+      delay: 1m
+      history: 1h
+      trends: '0'
+      value_type: TEXT
+      timeout: 20s
+      url: https://{HOST.CONN}/rest/ppp/active
+      query_fields:
+      - name: .proplist
+        value: name,uptime
+      authtype: BASIC
+      username: '{$MT.API.USER}'
+      password: '{$MT.API.PASS}'
+      verify_peer: 'NO'
+      verify_host: 'NO'
+      tags:
+      - tag: component
+        value: vpn
+    discovery_rules:
+    - uuid: e7be1f9447c342808c159a800a7ca67e
+      name: PPP връзки
+      type: DEPENDENT
+      key: soc.ppp.discovery
+      delay: '0'
+      master_item:
+        key: soc.ppp.secrets
+      lifetime: 1d
+      preprocessing:
+      - type: JAVASCRIPT
+        parameters:
+        - var a=JSON.parse(value),r=[],c={};for(var i=0;i<a.length;i++){var k=a[i].comment||'';c[k]=(c[k]||0)+1;}for(var i=0;i<a.length;i++){var s=a[i];if(s.disabled==='true')continue;var l=s.comment?(c[s.comment]>1?s.comment+' · '+s.name:s.comment):s.name;r.push({'{#NAME}':s.name,'{#LABEL}':l,'{#SERVICE}':s.service});}return JSON.stringify(r);
+      item_prototypes:
+      - uuid: 6d663f5db8e84e268053db5c5e773029
+        name: 'PPP [{#LABEL}]: онлайн от'
+        type: DEPENDENT
+        key: soc.ppp.uptime["{#NAME}"]
+        delay: '0'
+        history: 14d
+        value_type: UNSIGNED
+        units: s
+        master_item:
+          key: soc.ppp.active
+        preprocessing:
+        - type: JSONPATH
+          parameters:
+          - $[?(@.name=="{#NAME}")].uptime.first()
+          error_handler: CUSTOM_VALUE
+          error_handler_params: 0s
+        - type: JAVASCRIPT
+          parameters:
+          - var m=String(value).match(/\d+[wdhms]/g)||[],t=0,u={w:604800,d:86400,h:3600,m:60,s:1};for(var i=0;i<m.length;i++){t+=parseInt(m[i],10)*u[m[i].slice(-1)];}return t;
+        tags:
+        - tag: component
+          value: vpn
+        - tag: ppp
+          value: '{#NAME}'
+      - uuid: ad209e9a18df4c1dae43d806eb1592d3
+        name: 'PPP [{#LABEL}]: последно откачен'
+        type: DEPENDENT
+        key: soc.ppp.lastout["{#NAME}"]
+        delay: '0'
+        history: 14d
+        value_type: UNSIGNED
+        units: unixtime
+        master_item:
+          key: soc.ppp.secrets
+        preprocessing:
+        - type: JSONPATH
+          parameters:
+          - $[?(@.name=="{#NAME}")]['last-logged-out'].first()
+          error_handler: CUSTOM_VALUE
+          error_handler_params: '1970'
+        - type: JAVASCRIPT
+          parameters:
+          - if(!value||String(value).indexOf('1970')===0)return 0;var p=String(value).match(/(\d+)-(\d+)-(\d+) (\d+):(\d+):(\d+)/);if(!p)return 0;return Math.floor(new Date(+p[1],p[2]-1,+p[3],+p[4],+p[5],+p[6]).getTime()/1000);
+        tags:
+        - tag: component
+          value: vpn
+        - tag: ppp
+          value: '{#NAME}'
+      - uuid: 59052ffcb4de42a2bd6fafcf63f93b1e
+        name: 'PPP [{#LABEL}]: офлайн от'
+        type: CALCULATED
+        key: soc.ppp.offline["{#NAME}"]
+        delay: 1m
+        history: 14d
+        value_type: UNSIGNED
+        units: s
+        params: (last(//soc.ppp.uptime["{#NAME}"])=0)*(last(//soc.ppp.lastout["{#NAME}"])>0)*(now()-last(//soc.ppp.lastout["{#NAME}"]))
+        tags:
+        - tag: component
+          value: vpn
+        - tag: ppp
+          value: '{#NAME}'

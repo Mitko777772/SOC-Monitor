@@ -1,0 +1,2036 @@
+{
+ "__inputs": [
+  {
+   "name": "DS_ZABBIX",
+   "label": "Zabbix",
+   "type": "datasource",
+   "pluginId": "alexanderzobnin-zabbix-datasource",
+   "pluginName": "Zabbix"
+  }
+ ],
+ "title": "SOC Monitor – Proxmox",
+ "uid": "soc-proxmox",
+ "tags": [
+  "soc",
+  "proxmox",
+  "zabbix"
+ ],
+ "timezone": "browser",
+ "editable": true,
+ "refresh": "30s",
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "version": 3,
+ "panels": [
+  {
+   "type": "gauge",
+   "title": "🖥 CPU на HP сървъра",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 5,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Node \\[.*\\]: CPU, usage$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "decimals": 0,
+     "displayName": "48 ядра",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "#EAB839",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 90
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "showThresholdMarkers": true,
+    "sizing": "auto"
+   },
+   "transformations": [],
+   "id": 1
+  },
+  {
+   "type": "stat",
+   "title": "🧠 RAM на HP сървъра",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 5,
+    "y": 0,
+    "w": 5,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Node \\[.*\\]: Memory, used$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Node \\[.*\\]: Memory, total$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "decimals": 1,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "A"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "заета"
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byFrameRefID",
+       "options": "B"
+      },
+      "properties": [
+       {
+        "id": "displayName",
+        "value": "общо"
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#8E8E8E"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value_and_name",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 28
+    }
+   },
+   "transformations": [],
+   "id": 2
+  },
+  {
+   "type": "stat",
+   "title": "⏱ Сървърът работи от",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 0,
+    "w": 5,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Node \\[.*\\]: Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dtdurations",
+     "decimals": 0,
+     "displayName": "uptime",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 32
+    }
+   },
+   "transformations": [],
+   "id": 3
+  },
+  {
+   "type": "stat",
+   "title": "🟢 Работят",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 15,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#73BF69"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "count"
+     ],
+     "fields": "/^Last/",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 48
+    }
+   },
+   "transformations": [
+    {
+     "id": "reduce",
+     "options": {
+      "mode": "seriesToRows",
+      "reducers": [
+       "lastNotNull"
+      ]
+     }
+    },
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "include",
+      "match": "any",
+      "filters": [
+       {
+        "fieldName": "Last *",
+        "config": {
+         "id": "greater",
+         "options": {
+          "value": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "id": 4
+  },
+  {
+   "type": "stat",
+   "title": "⚪ Спрени",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 19,
+    "y": 0,
+    "w": 5,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#8E8E8E"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "count"
+     ],
+     "fields": "/^Last/",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 48
+    }
+   },
+   "transformations": [
+    {
+     "id": "reduce",
+     "options": {
+      "mode": "seriesToRows",
+      "reducers": [
+       "lastNotNull"
+      ]
+     }
+    },
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "include",
+      "match": "any",
+      "filters": [
+       {
+        "fieldName": "Last *",
+        "config": {
+         "id": "lowerOrEqual",
+         "options": {
+          "value": 0
+         }
+        }
+       }
+      ]
+     }
+    }
+   ],
+   "id": 5
+  },
+  {
+   "type": "table",
+   "title": "📦 Машини  (🟢 работи от · ○ спряна)",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 6,
+    "h": 11
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Машина"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D8D9DA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Статус"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "dtdurations"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#6E7178",
+           "value": null
+          },
+          {
+           "color": "#73BF69",
+           "value": 1
+          }
+         ]
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": -1,
+           "to": 0,
+           "result": {
+            "text": "○ спряна",
+            "color": "#6E7178",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^(?:LXC|VM) \\[[^/]+/(.+?) \\((?:lxc|qemu)/\\d+\\)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    },
+    {
+     "id": "reduce",
+     "options": {
+      "mode": "seriesToRows",
+      "reducers": [
+       "lastNotNull"
+      ]
+     }
+    },
+    {
+     "id": "sortBy",
+     "options": {
+      "sort": [
+       {
+        "field": "Last *",
+        "desc": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "calculateField",
+     "options": {
+      "mode": "index",
+      "alias": "idx",
+      "replaceFields": false
+     }
+    },
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "include",
+      "match": "all",
+      "filters": [
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "greaterOrEqual",
+         "options": {
+          "value": 0
+         }
+        }
+       },
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "lower",
+         "options": {
+          "value": 8
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "idx": true
+      },
+      "renameByName": {
+       "Field": "Машина",
+       "Last *": "Статус"
+      }
+     }
+    }
+   ],
+   "id": 6
+  },
+  {
+   "type": "table",
+   "title": " ",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 6,
+    "y": 4,
+    "w": 6,
+    "h": 11
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Машина"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D8D9DA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Статус"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "dtdurations"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#6E7178",
+           "value": null
+          },
+          {
+           "color": "#73BF69",
+           "value": 1
+          }
+         ]
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": -1,
+           "to": 0,
+           "result": {
+            "text": "○ спряна",
+            "color": "#6E7178",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^(?:LXC|VM) \\[[^/]+/(.+?) \\((?:lxc|qemu)/\\d+\\)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    },
+    {
+     "id": "reduce",
+     "options": {
+      "mode": "seriesToRows",
+      "reducers": [
+       "lastNotNull"
+      ]
+     }
+    },
+    {
+     "id": "sortBy",
+     "options": {
+      "sort": [
+       {
+        "field": "Last *",
+        "desc": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "calculateField",
+     "options": {
+      "mode": "index",
+      "alias": "idx",
+      "replaceFields": false
+     }
+    },
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "include",
+      "match": "all",
+      "filters": [
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "greaterOrEqual",
+         "options": {
+          "value": 8
+         }
+        }
+       },
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "lower",
+         "options": {
+          "value": 16
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "idx": true
+      },
+      "renameByName": {
+       "Field": "Машина",
+       "Last *": "Статус"
+      }
+     }
+    }
+   ],
+   "id": 7
+  },
+  {
+   "type": "table",
+   "title": " ",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 4,
+    "w": 6,
+    "h": 11
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Машина"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D8D9DA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Статус"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "dtdurations"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#6E7178",
+           "value": null
+          },
+          {
+           "color": "#73BF69",
+           "value": 1
+          }
+         ]
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": -1,
+           "to": 0,
+           "result": {
+            "text": "○ спряна",
+            "color": "#6E7178",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^(?:LXC|VM) \\[[^/]+/(.+?) \\((?:lxc|qemu)/\\d+\\)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    },
+    {
+     "id": "reduce",
+     "options": {
+      "mode": "seriesToRows",
+      "reducers": [
+       "lastNotNull"
+      ]
+     }
+    },
+    {
+     "id": "sortBy",
+     "options": {
+      "sort": [
+       {
+        "field": "Last *",
+        "desc": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "calculateField",
+     "options": {
+      "mode": "index",
+      "alias": "idx",
+      "replaceFields": false
+     }
+    },
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "include",
+      "match": "all",
+      "filters": [
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "greaterOrEqual",
+         "options": {
+          "value": 16
+         }
+        }
+       },
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "lower",
+         "options": {
+          "value": 24
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "idx": true
+      },
+      "renameByName": {
+       "Field": "Машина",
+       "Last *": "Статус"
+      }
+     }
+    }
+   ],
+   "id": 8
+  },
+  {
+   "type": "table",
+   "title": " ",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 18,
+    "y": 4,
+    "w": 6,
+    "h": 11
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Машина"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D8D9DA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Статус"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "dtdurations"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#6E7178",
+           "value": null
+          },
+          {
+           "color": "#73BF69",
+           "value": 1
+          }
+         ]
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": -1,
+           "to": 0,
+           "result": {
+            "text": "○ спряна",
+            "color": "#6E7178",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^(?:LXC|VM) \\[[^/]+/(.+?) \\((?:lxc|qemu)/\\d+\\)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    },
+    {
+     "id": "reduce",
+     "options": {
+      "mode": "seriesToRows",
+      "reducers": [
+       "lastNotNull"
+      ]
+     }
+    },
+    {
+     "id": "sortBy",
+     "options": {
+      "sort": [
+       {
+        "field": "Last *",
+        "desc": true
+       }
+      ]
+     }
+    },
+    {
+     "id": "calculateField",
+     "options": {
+      "mode": "index",
+      "alias": "idx",
+      "replaceFields": false
+     }
+    },
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "include",
+      "match": "all",
+      "filters": [
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "greaterOrEqual",
+         "options": {
+          "value": 24
+         }
+        }
+       },
+       {
+        "fieldName": "idx",
+        "config": {
+         "id": "lower",
+         "options": {
+          "value": 32
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "excludeByName": {
+       "idx": true
+      },
+      "renameByName": {
+       "Field": "Машина",
+       "Last *": "Статус"
+      }
+     }
+    }
+   ],
+   "id": 9
+  },
+  {
+   "type": "bargauge",
+   "title": "🔥 Топ 8 по CPU",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 15,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: CPU usage$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "top",
+        "category": "Filter",
+        "params": [
+         {
+          "name": "number",
+          "type": "int"
+         },
+         {
+          "name": "value",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         5,
+         "avg"
+        ]
+       },
+       "params": [
+        8,
+        "avg"
+       ],
+       "text": "top(8, avg)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "decimals": 1,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "#EAB839",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 90
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "horizontal",
+    "displayMode": "gradient",
+    "valueMode": "color",
+    "namePlacement": "left",
+    "showUnfilled": true,
+    "sizing": "auto",
+    "minVizHeight": 14,
+    "maxVizHeight": 30,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 15
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^(?:LXC|VM) \\[[^/]+/(.+?) \\((?:lxc|qemu)/\\d+\\)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    }
+   ],
+   "id": 10
+  },
+  {
+   "type": "bargauge",
+   "title": "🧠 Топ 8 по RAM",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 15,
+    "w": 12,
+    "h": 9
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Proxmox"
+     },
+     "host": {
+      "filter": "Proxmox HP сървър"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^(LXC|VM) .*: Memory usage$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "top",
+        "category": "Filter",
+        "params": [
+         {
+          "name": "number",
+          "type": "int"
+         },
+         {
+          "name": "value",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         5,
+         "avg"
+        ]
+       },
+       "params": [
+        8,
+        "avg"
+       ],
+       "text": "top(8, avg)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bytes",
+     "min": 0,
+     "decimals": 1,
+     "color": {
+      "mode": "continuous-BlPu"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "horizontal",
+    "displayMode": "gradient",
+    "valueMode": "color",
+    "namePlacement": "left",
+    "showUnfilled": true,
+    "sizing": "auto",
+    "minVizHeight": 14,
+    "maxVizHeight": 30,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 15
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^(?:LXC|VM) \\[[^/]+/(.+?) \\((?:lxc|qemu)/\\d+\\)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    }
+   ],
+   "id": 11
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ }
+}

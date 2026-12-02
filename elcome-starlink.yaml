@@ -1,0 +1,314 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+  - uuid: bed269288f524c1aae7958151347161d
+    name: SOC
+  templates:
+  - uuid: 2c06cf886f9c4f52994e71d8a8d99f95
+    template: SOC ELCOME Starlink
+    name: SOC ELCOME Starlink
+    description: 'Флотът Starlink от ELCOME FleetView API: онлайн/офлайн, предупреждения, трафик, потребление по кораб. Имената идват от /var/www/html/soc/elcome-ships.json.'
+    groups:
+    - name: SOC
+    macros:
+    - macro: '{$ELCOME.CID}'
+      value: ''
+      description: Client ID
+    - macro: '{$ELCOME.SECRET}'
+      type: SECRET_TEXT
+      value: ''
+      description: Client Secret
+    - macro: '{$ELCOME.BASE}'
+      value: https://fleetview.elcome.com/api/public/v2
+    - macro: '{$ELCOME.MAPURL}'
+      value: http://127.0.0.1/soc/elcome-ships.json
+    items:
+    - uuid: 235b961fa77a411b8bd1bf6d5aa32788
+      name: 'ELCOME: данни (сурово)'
+      type: SCRIPT
+      key: elc.raw
+      delay: 5m
+      history: 1h
+      trends: '0'
+      value_type: TEXT
+      timeout: 60s
+      params: "var p = JSON.parse(value);\nfunction req(method, url, body, hdr) {\n    var r = new HttpRequest();\n    for (var i = 0; i < hdr.length; i++) r.addHeader(hdr[i]);\n    var res = method === 'POST' ? r.post(url, body) : r.get(url);\n    if (r.getStatus() !== 200) throw 'HTTP ' + r.getStatus() + ' ' + url;\n    return res;\n}\nvar tok = JSON.parse(req('POST', p.base + '/oauth/token', 'grant_type=client_credentials',\n    ['Authorization: Basic ' + btoa(p.cid + ':' + p.secret), 'Content-Type: application/x-www-form-urlencoded'])).access_token;\nvar H = ['Authorization: Bearer ' + tok, 'Content-Type: application/json'];\nvar map = JSON.parse(req('GET', p.mapurl, null, [])).lines;\nvar tel = JSON.parse(req('POST', p.base + '/telemetry/query', '{\"includeUserTerminals\":true}', H)).content.userTerminals || {};\nvar us = JSON.parse(req('POST', p.base + '/data-usage/query?page=0&limit=250', '{\"previousBillingCycles\":0,\"activeServiceLinesOnly\":true}', H)).content.results || [];\nvar now = Date.now(), gb = {};\nfor (var i = 0; i < us.length; i++) {\n    var cs = us[i].billingCycles || [], c = cs[cs.length - 1];\n    for (var j = 0; j < cs.length; j++) {\n        if (Date.parse(cs[j].startDate) <= now && now < Date.parse(cs[j].endDate)) c = cs[j];\n    }\n    if (c) gb[us[i].serviceLineNumber] = (c.totalPriorityGB || 0) + (c.totalStandardGB || 0);\n}\nvar tot = {on: 0, off: 0, al: 0, down: 0, up: 0, lat: 0, gb: 0, quota: 0, pct: 0}, latn = 0, ships = [];\nfor (var sl in map) {\n    var m = map[sl], t = tel[m.ut];\n    var age = t && t.timestamp ? Math.round((now - Date.parse(t.timestamp)) / 1000) : 999999999;\n    var on = (t && age >= 0 && age <= 600) ? 1 : 0;\n    var al = 0;\n    if (t && t.activeAlerts) {\n        if (Object.prototype.toString.call(t.activeAlerts) === '[object Array]') al = t.activeAlerts.length;\n        else if (typeof t.activeAlerts === 'string') al = t.activeAlerts.split(/[|,]/).filter(function (x) { return x.trim(); }).length;\n    }\n    var g = Math.round((gb[sl] || 0) * 100) / 100;\n    var pct = m.limit > 0 ? Math.round(g / m.limit * 100) : 0;\n    if (on) {\n        tot.on++;\n        tot.down += t.downlinkThroughputMbps || 0;\n        tot.up += t.uplinkThroughputMbps || 0;\n        if (t.popPingLatencyMsAvg > 0) { tot.lat += t.popPingLatencyMsAvg; latn++; }\n    } else tot.off++;\n    if (al > 0) tot.al++;\n    tot.gb += g; tot.quota += m.limit;\n    ships.push({sl: sl, ship: m.ship, on: on, age: age, gb: g, pct: pct, al: al});\n}\ntot.down = Math.round(tot.down * 10) / 10;\ntot.up = Math.round(tot.up * 10) / 10;\ntot.lat = latn ? Math.round(tot.lat / latn) : 0;\ntot.pct = tot.quota > 0 ? Math.round(tot.gb / tot.quota * 100) : 0;\ntot.gb = Math.round(tot.gb);\nreturn JSON.stringify({fleet: tot, ships: ships});\n"
+      parameters:
+      - name: cid
+        value: '{$ELCOME.CID}'
+      - name: secret
+        value: '{$ELCOME.SECRET}'
+      - name: base
+        value: '{$ELCOME.BASE}'
+      - name: mapurl
+        value: '{$ELCOME.MAPURL}'
+      tags:
+      - tag: component
+        value: starlink
+      triggers:
+      - uuid: 949db7112d54482e82805264de8834bf
+        expression: nodata(/SOC ELCOME Starlink/elc.raw,30m)=1
+        name: ELCOME API не отговаря от 30 мин.
+        priority: WARNING
+    - uuid: 7ab5d6321abd46fb81c610cd40a08b54
+      name: 'Флот: онлайн'
+      type: DEPENDENT
+      key: elc.fleet.on
+      delay: '0'
+      history: 14d
+      value_type: UNSIGNED
+      units: ''
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.on
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: 9703c5f183d44e5f920d2b56e6cde507
+      name: 'Флот: офлайн'
+      type: DEPENDENT
+      key: elc.fleet.off
+      delay: '0'
+      history: 14d
+      value_type: UNSIGNED
+      units: ''
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.off
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: 5f22f62a8ff34a0da0c4b17e4cbe44fd
+      name: 'Флот: с предупреждения'
+      type: DEPENDENT
+      key: elc.fleet.al
+      delay: '0'
+      history: 14d
+      value_type: UNSIGNED
+      units: ''
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.al
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: f1ccbbb3b0a841618e3486494926fb35
+      name: 'Флот: общо изтегляне'
+      type: DEPENDENT
+      key: elc.fleet.down
+      delay: '0'
+      history: 14d
+      value_type: FLOAT
+      units: Mbps
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.down
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: f315c00b272947f48f2dce4cae4dcddb
+      name: 'Флот: общо качване'
+      type: DEPENDENT
+      key: elc.fleet.up
+      delay: '0'
+      history: 14d
+      value_type: FLOAT
+      units: Mbps
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.up
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: 0a8ec03d52e74827aad653517e64fb0d
+      name: 'Флот: средна латентност'
+      type: DEPENDENT
+      key: elc.fleet.lat
+      delay: '0'
+      history: 14d
+      value_type: UNSIGNED
+      units: ms
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.lat
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: 67cbd01217df4e1c8b36630f1274b5f0
+      name: 'Флот: потребление този месец'
+      type: DEPENDENT
+      key: elc.fleet.gb
+      delay: '0'
+      history: 14d
+      value_type: FLOAT
+      units: GB
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.gb
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: 306f4be1da07409e8fd3fa111b9e914d
+      name: 'Флот: обща квота'
+      type: DEPENDENT
+      key: elc.fleet.quota
+      delay: '0'
+      history: 14d
+      value_type: FLOAT
+      units: GB
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.quota
+      tags:
+      - tag: component
+        value: starlink
+    - uuid: a7f33a4e915c48359a3afc94077205bd
+      name: 'Флот: % от квотата'
+      type: DEPENDENT
+      key: elc.fleet.pct
+      delay: '0'
+      history: 14d
+      value_type: UNSIGNED
+      units: '%'
+      master_item:
+        key: elc.raw
+      preprocessing:
+      - type: JSONPATH
+        parameters:
+        - $.fleet.pct
+      tags:
+      - tag: component
+        value: starlink
+    discovery_rules:
+    - uuid: 57cb7547eb3c4fb7a25e704375eb7fa0
+      name: Кораби
+      type: DEPENDENT
+      key: elc.ships
+      delay: '0'
+      master_item:
+        key: elc.raw
+      lifetime: 7d
+      preprocessing:
+      - type: JAVASCRIPT
+        parameters:
+        - var s=JSON.parse(value).ships,r=[];for(var i=0;i<s.length;i++)r.push({'{#SL}':s[i].sl,'{#SHIP}':s[i].ship});return JSON.stringify(r);
+      item_prototypes:
+      - uuid: 2f14f0f6d3c94b469d6078182bc73129
+        name: 'ELC [{#SHIP}]: онлайн'
+        type: DEPENDENT
+        key: elc.ship.on["{#SL}"]
+        delay: '0'
+        history: 14d
+        value_type: UNSIGNED
+        units: ''
+        master_item:
+          key: elc.raw
+        preprocessing:
+        - type: JSONPATH
+          parameters:
+          - $.ships[?(@.sl=="{#SL}")].on.first()
+        tags:
+        - tag: component
+          value: starlink
+        - tag: ship
+          value: '{#SHIP}'
+      - uuid: c6756c7afbc6451bad883b88a953817d
+        name: 'ELC [{#SHIP}]: без телеметрия от'
+        type: DEPENDENT
+        key: elc.ship.age["{#SL}"]
+        delay: '0'
+        history: 14d
+        value_type: FLOAT
+        units: s
+        master_item:
+          key: elc.raw
+        preprocessing:
+        - type: JSONPATH
+          parameters:
+          - $.ships[?(@.sl=="{#SL}")].age.first()
+        tags:
+        - tag: component
+          value: starlink
+        - tag: ship
+          value: '{#SHIP}'
+      - uuid: f6ed266c80e0490ea708aecfcbedbeef
+        name: 'ELC [{#SHIP}]: потребление този месец'
+        type: DEPENDENT
+        key: elc.ship.gb["{#SL}"]
+        delay: '0'
+        history: 14d
+        value_type: FLOAT
+        units: GB
+        master_item:
+          key: elc.raw
+        preprocessing:
+        - type: JSONPATH
+          parameters:
+          - $.ships[?(@.sl=="{#SL}")].gb.first()
+        tags:
+        - tag: component
+          value: starlink
+        - tag: ship
+          value: '{#SHIP}'
+      - uuid: 0a08222f525449db85843790eaa0a8d0
+        name: 'ELC [{#SHIP}]: % от квотата'
+        type: DEPENDENT
+        key: elc.ship.pct["{#SL}"]
+        delay: '0'
+        history: 14d
+        value_type: UNSIGNED
+        units: '%'
+        master_item:
+          key: elc.raw
+        preprocessing:
+        - type: JSONPATH
+          parameters:
+          - $.ships[?(@.sl=="{#SL}")].pct.first()
+        tags:
+        - tag: component
+          value: starlink
+        - tag: ship
+          value: '{#SHIP}'
+      - uuid: 3262dd394a5648d7a8c7a345b8a017de
+        name: 'ELC [{#SHIP}]: предупреждения'
+        type: DEPENDENT
+        key: elc.ship.al["{#SL}"]
+        delay: '0'
+        history: 14d
+        value_type: UNSIGNED
+        units: ''
+        master_item:
+          key: elc.raw
+        preprocessing:
+        - type: JSONPATH
+          parameters:
+          - $.ships[?(@.sl=="{#SL}")].al.first()
+        tags:
+        - tag: component
+          value: starlink
+        - tag: ship
+          value: '{#SHIP}'

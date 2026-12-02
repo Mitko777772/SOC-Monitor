@@ -1,0 +1,3857 @@
+{
+ "__inputs": [
+  {
+   "name": "DS_ZABBIX",
+   "label": "Zabbix",
+   "description": "Zabbix data source",
+   "type": "datasource",
+   "pluginId": "alexanderzobnin-zabbix-datasource",
+   "pluginName": "Zabbix"
+  }
+ ],
+ "__requires": [
+  {
+   "type": "datasource",
+   "id": "alexanderzobnin-zabbix-datasource",
+   "name": "Zabbix",
+   "version": "5.0.0"
+  },
+  {
+   "type": "panel",
+   "id": "alexanderzobnin-zabbix-triggers-panel",
+   "name": "Zabbix Problems",
+   "version": "5.0.0"
+  }
+ ],
+ "title": "SOC Monitor – Мрежа",
+ "uid": "soc-network",
+ "tags": [
+  "soc",
+  "mikrotik",
+  "zabbix"
+ ],
+ "timezone": "browser",
+ "editable": true,
+ "graphTooltip": 1,
+ "refresh": "30s",
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "version": 22,
+ "panels": [
+  {
+   "transformations": [],
+   "id": 1,
+   "type": "stat",
+   "title": "Състояние на рутерите",
+   "description": "ICMP ping от Zabbix към всеки рутер",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 9,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^ICMP ping$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^ICMP ping$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^ICMP ping$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "1": {
+         "text": "🟢 ОНЛАЙН",
+         "color": "green",
+         "index": 0
+        },
+        "0": {
+         "text": "🔴 НЕ ОТГОВАРЯ",
+         "color": "red",
+         "index": 1
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 1
+       }
+      ]
+     },
+     "displayName": "${__field.labels.host}"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value_and_name",
+    "colorMode": "background",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "transformations": [],
+   "id": 2,
+   "type": "stat",
+   "title": "Работи без рестарт (uptime)",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 9,
+    "y": 0,
+    "w": 7,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Uptime \\(network\\)$|^System uptime$|^Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Uptime \\(network\\)$|^System uptime$|^Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Uptime \\(network\\)$|^System uptime$|^Uptime$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "dtdurations",
+     "decimals": 0,
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     },
+     "displayName": "${__field.labels.host}"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value_and_name",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "transformations": [],
+   "id": 3,
+   "type": "stat",
+   "title": "Тунел Proxmox ↔ Edge",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface l2tp-out1.*Operational status$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "mappings": [
+      {
+       "type": "value",
+       "options": {
+        "1": {
+         "text": "🟢 ВДИГНАТ",
+         "color": "green",
+         "index": 0
+        },
+        "2": {
+         "text": "🔴 ПАДНАЛ",
+         "color": "red",
+         "index": 1
+        }
+       }
+      }
+     ],
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "red",
+        "value": null
+       },
+       {
+        "color": "green",
+        "value": 1
+       },
+       {
+        "color": "red",
+        "value": 2
+       }
+      ]
+     },
+     "displayName": "${__field.labels.host}"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "background",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false
+   }
+  },
+  {
+   "transformations": [],
+   "id": 4,
+   "type": "stat",
+   "title": "🔐 L2TP сесии (Edge)",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/L2TP/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "displayName": "активни",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#B877D9"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 40
+    }
+   }
+  },
+  {
+   "transformations": [],
+   "id": 5,
+   "type": "bargauge",
+   "title": "Натоварване на процесора (средно)",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 8,
+    "h": 6
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/CPU utilization$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1m",
+        "avg"
+       ],
+       "text": "aggregateBy(1m, avg)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "Core Edge"
+       ],
+       "text": "setAlias(Core Edge)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/CPU utilization$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1m",
+        "avg"
+       ],
+       "text": "aggregateBy(1m, avg)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "RADIUS"
+       ],
+       "text": "setAlias(RADIUS)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/CPU utilization$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1m",
+        "avg"
+       ],
+       "text": "aggregateBy(1m, avg)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "GW-Router"
+       ],
+       "text": "setAlias(GW-Router)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "#EAB839",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 90
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "horizontal",
+    "displayMode": "gradient",
+    "valueMode": "color",
+    "namePlacement": "top",
+    "showUnfilled": true,
+    "sizing": "auto",
+    "minVizHeight": 24,
+    "maxVizHeight": 60,
+    "text": {
+     "titleSize": 18,
+     "valueSize": 28
+    }
+   }
+  },
+  {
+   "transformations": [],
+   "id": 6,
+   "type": "gauge",
+   "title": "Температура",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 4,
+    "w": 8,
+    "h": 6
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/[Tt]emperature$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/[Tt]emperature$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/[Tt]emperature$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "celsius",
+     "min": 0,
+     "max": 100,
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "#EAB839",
+        "value": 60
+       },
+       {
+        "color": "red",
+        "value": 75
+       }
+      ]
+     },
+     "displayName": "${__field.labels.host}"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "showThresholdLabels": false,
+    "showThresholdMarkers": true,
+    "sizing": "auto",
+    "minVizHeight": 75
+   }
+  },
+  {
+   "transformations": [],
+   "id": 7,
+   "type": "gauge",
+   "title": "Използвана памет",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 4,
+    "w": 8,
+    "h": 6
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Memory utilization$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Memory utilization$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Memory utilization$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "green",
+        "value": null
+       },
+       {
+        "color": "#EAB839",
+        "value": 70
+       },
+       {
+        "color": "red",
+        "value": 90
+       }
+      ]
+     },
+     "displayName": "${__field.labels.host}"
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "showThresholdLabels": false,
+    "showThresholdMarkers": true,
+    "sizing": "auto",
+    "minVizHeight": 75
+   }
+  },
+  {
+   "transformations": [],
+   "id": 8,
+   "type": "stat",
+   "title": "Интернет трафик – Edge (vlan-wan)",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 10,
+    "w": 8,
+    "h": 5
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface vlan-wan\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬇ Сега"
+       ],
+       "text": "setAlias(⬇ Сега)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface vlan-wan\\(.*\\): Bits sent$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬆ Сега"
+       ],
+       "text": "setAlias(⬆ Сега)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "E",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface vlan-wan\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⠀"
+       ],
+       "text": "setAlias(⠀)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface vlan-wan\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1d",
+        "max"
+       ],
+       "text": "aggregateBy(1d, max)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬇ Макс"
+       ],
+       "text": "setAlias(⬇ Макс)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "D",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface vlan-wan\\(.*\\): Bits sent$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1d",
+        "max"
+       ],
+       "text": "aggregateBy(1d, max)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬆ Макс"
+       ],
+       "text": "setAlias(⬆ Макс)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "decimals": 1
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "^⬇.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#73BF69"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "^⬆.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5794F2"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "⠀"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#464C54"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": -1e+18,
+           "to": 1e+18,
+           "result": {
+            "text": "│",
+            "color": "#464C54",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "vertical",
+    "textMode": "value_and_name",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 26
+    }
+   }
+  },
+  {
+   "transformations": [],
+   "id": 9,
+   "type": "stat",
+   "title": "Интернет трафик – RADIUS (ether1)",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 10,
+    "w": 8,
+    "h": 5
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬇ Сега"
+       ],
+       "text": "setAlias(⬇ Сега)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits sent$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬆ Сега"
+       ],
+       "text": "setAlias(⬆ Сега)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "E",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⠀"
+       ],
+       "text": "setAlias(⠀)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1d",
+        "max"
+       ],
+       "text": "aggregateBy(1d, max)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬇ Макс"
+       ],
+       "text": "setAlias(⬇ Макс)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "D",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits sent$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1d",
+        "max"
+       ],
+       "text": "aggregateBy(1d, max)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬆ Макс"
+       ],
+       "text": "setAlias(⬆ Макс)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "decimals": 1
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "^⬇.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#73BF69"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "^⬆.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5794F2"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "⠀"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#464C54"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": -1e+18,
+           "to": 1e+18,
+           "result": {
+            "text": "│",
+            "color": "#464C54",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "vertical",
+    "textMode": "value_and_name",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 26
+    }
+   }
+  },
+  {
+   "transformations": [],
+   "id": 10,
+   "type": "stat",
+   "title": "Интернет трафик – GW-Router (ether1)",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 10,
+    "w": 8,
+    "h": 5
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬇ Сега"
+       ],
+       "text": "setAlias(⬇ Сега)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits sent$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬆ Сега"
+       ],
+       "text": "setAlias(⬆ Сега)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "E",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⠀"
+       ],
+       "text": "setAlias(⠀)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits received$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1d",
+        "max"
+       ],
+       "text": "aggregateBy(1d, max)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬇ Макс"
+       ],
+       "text": "setAlias(⬇ Макс)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "D",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/^Interface ether1\\(.*\\): Bits sent$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "aggregateBy",
+        "category": "Aggregate",
+        "params": [
+         {
+          "name": "interval",
+          "type": "string"
+         },
+         {
+          "name": "function",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "sum",
+           "count",
+           "median",
+           "first",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         "1m",
+         "avg"
+        ]
+       },
+       "params": [
+        "1d",
+        "max"
+       ],
+       "text": "aggregateBy(1d, max)",
+       "added": false
+      },
+      {
+       "def": {
+        "name": "setAlias",
+        "category": "Alias",
+        "params": [
+         {
+          "name": "alias",
+          "type": "string"
+         }
+        ],
+        "defaultParams": []
+       },
+       "params": [
+        "⬆ Макс"
+       ],
+       "text": "setAlias(⬆ Макс)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "bps",
+     "decimals": 1
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "^⬇.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#73BF69"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byRegexp",
+       "options": "^⬆.*"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#5794F2"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "⠀"
+      },
+      "properties": [
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#464C54"
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": -1e+18,
+           "to": 1e+18,
+           "result": {
+            "text": "│",
+            "color": "#464C54",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "vertical",
+    "textMode": "value_and_name",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 26
+    }
+   }
+  },
+  {
+   "transformations": [],
+   "id": 11,
+   "type": "stat",
+   "title": "🪤 В капана сега (TrapAddress)",
+   "description": "Брой IP адреси, блокирани в TrapAddress на всеки рутер (обновява се на 5 мин.)",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 15,
+    "w": 8,
+    "h": 6
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/TrapAddress/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/TrapAddress/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/TrapAddress/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "displayName": "${__field.labels.host}",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#5794F2",
+        "value": null
+       },
+       {
+        "color": "#FF9830",
+        "value": 1500
+       },
+       {
+        "color": "red",
+        "value": 3000
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value_and_name",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 34
+    }
+   }
+  },
+  {
+   "transformations": [],
+   "id": 12,
+   "type": "timeseries",
+   "title": "🪤 Капанът във времето",
+   "description": "",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 15,
+    "w": 8,
+    "h": 6
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/Edge/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/TrapAddress/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "B",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/RADIUS/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/TrapAddress/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    },
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "C",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": "/GW-Router/"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/TrapAddress/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "displayName": "${__field.labels.host}",
+     "min": 0,
+     "custom": {
+      "drawStyle": "line",
+      "lineWidth": 2,
+      "fillOpacity": 15,
+      "gradientMode": "opacity",
+      "showPoints": "never",
+      "lineInterpolation": "smooth",
+      "spanNulls": true
+     },
+     "color": {
+      "mode": "palette-classic"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "legend": {
+     "showLegend": true,
+     "displayMode": "list",
+     "placement": "bottom",
+     "calcs": [
+      "lastNotNull",
+      "max"
+     ]
+    },
+    "tooltip": {
+     "mode": "multi",
+     "sort": "desc"
+    }
+   }
+  },
+  {
+   "id": 13,
+   "type": "alexanderzobnin-zabbix-triggers-panel",
+   "title": "Активни проблеми по рутерите",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 15,
+    "w": 8,
+    "h": 6
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "5",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "MikroTik Routers"
+     },
+     "host": {
+      "filter": ""
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": ""
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false,
+      "minSeverity": 0,
+      "showProblems": "problems",
+      "acknowledged": 2,
+      "sortProblems": "default",
+      "limit": 50,
+      "hostsInMaintenance": false,
+      "hostProxy": false,
+      "useTimeRange": false,
+      "severities": [
+       0,
+       1,
+       2,
+       3,
+       4,
+       5
+      ]
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "table",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "options": {
+    "hostField": true,
+    "hostTechNameField": false,
+    "hostGroups": false,
+    "hostProxy": false,
+    "showTags": true,
+    "statusField": true,
+    "statusIcon": true,
+    "severityField": true,
+    "ackField": true,
+    "ageField": true,
+    "descriptionField": false,
+    "descriptionAtNewLine": false,
+    "hostsInMaintenance": true,
+    "showTriggers": "all triggers",
+    "sortProblems": "lastchange",
+    "limit": 50,
+    "fontSize": "120%",
+    "pageSize": 10,
+    "problemTimeline": true,
+    "highlightBackground": true,
+    "highlightNewEvents": true,
+    "highlightNewerThan": "1h",
+    "customLastChangeFormat": false,
+    "lastChangeFormat": "",
+    "resizedColumns": [],
+    "markAckEvents": true,
+    "ackEventColor": "rgb(56, 219, 156)",
+    "okEventColor": "rgb(56, 189, 113)",
+    "triggerSeverity": [
+     {
+      "priority": 0,
+      "severity": "Некласифицирано",
+      "color": "rgb(108, 108, 108)",
+      "show": true
+     },
+     {
+      "priority": 1,
+      "severity": "Информация",
+      "color": "rgb(120, 158, 183)",
+      "show": true
+     },
+     {
+      "priority": 2,
+      "severity": "Внимание",
+      "color": "rgb(175, 180, 36)",
+      "show": true
+     },
+     {
+      "priority": 3,
+      "severity": "Средно",
+      "color": "rgb(255, 137, 30)",
+      "show": true
+     },
+     {
+      "priority": 4,
+      "severity": "Високо",
+      "color": "rgb(255, 101, 72)",
+      "show": true
+     },
+     {
+      "priority": 5,
+      "severity": "Бедствие",
+      "color": "rgb(215, 0, 0)",
+      "show": true
+     }
+    ]
+   }
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ },
+ "links": []
+}

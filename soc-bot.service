@@ -1,0 +1,12 @@
+[Unit]
+Description=SOC Telegram bot with buttons
+After=network-online.target wazuh-indexer.service
+Wants=network-online.target
+
+[Service]
+ExecStart=/usr/bin/python3 /usr/local/bin/soc-bot.py
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

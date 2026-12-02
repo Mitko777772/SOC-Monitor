@@ -1,0 +1,12 @@
+# secrets / live data - never commit
+*.conf
+!deploy/apache/*.conf
+*-api.txt
+*-pass*.txt
+*token*.txt
+*.csv
+starlink/ships.json
+elcome-live.json
+__pycache__/
+*.pyc
+.env

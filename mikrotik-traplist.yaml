@@ -1,0 +1,48 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: 8eeeaf478f73406b9a40fa04de2319fe
+      name: 'SOC'
+  templates:
+    - uuid: 0b38d280852e4a37b34d393eec7e5dc2
+      template: 'SOC MikroTik TrapList'
+      name: 'SOC MikroTik TrapList'
+      description: 'Брои IP адресите в address-list TrapAddress през RouterOS REST API (само четене).'
+      groups:
+        - name: 'SOC'
+      items:
+        - uuid: 4ddd0564e6dc4e54983ff385ae47b8d9
+          name: 'В капана (TrapAddress)'
+          type: HTTP_AGENT
+          key: soc.traplist.count
+          delay: 5m
+          history: 14d
+          trends: 90d
+          value_type: UNSIGNED
+          units: IP
+          description: 'Брой IP адреси в /ip firewall address-list list=TrapAddress'
+          timeout: 20s
+          url: 'https://{HOST.CONN}/rest/ip/firewall/address-list'
+          query_fields:
+            - name: list
+              value: TrapAddress
+            - name: .proplist
+              value: .id
+          authtype: BASIC
+          username: '{$MT.API.USER}'
+          password: '{$MT.API.PASS}'
+          verify_peer: 'NO'
+          verify_host: 'NO'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - '$.length()'
+          tags:
+            - tag: component
+              value: security
+          triggers:
+            - uuid: 1a0169ba23c54dd19d23245afcb9bd19
+              expression: 'nodata(/SOC MikroTik TrapList/soc.traplist.count,20m)=1'
+              name: 'Броячът на капана не получава данни от {HOST.NAME}'
+              priority: WARNING
+              description: 'REST API на рутера не отговаря от 20 минути (потребител zabbix-api / www-ssl).'

@@ -1,0 +1,48 @@
+zabbix_export:
+  version: '7.0'
+  template_groups:
+    - uuid: 6d336206d3f0491180568d7f72f9f33e
+      name: 'SOC'
+  templates:
+    - uuid: 4691cb61bff24c748689904066eb0ae0
+      template: 'SOC MikroTik L2TP'
+      name: 'SOC MikroTik L2TP'
+      description: 'Брои активните L2TP сесии през RouterOS REST API (само четене).'
+      groups:
+        - name: 'SOC'
+      items:
+        - uuid: af14c57bf6d44375a0341ba7b021edde
+          name: 'L2TP активни сесии'
+          type: HTTP_AGENT
+          key: soc.l2tp.active
+          delay: 1m
+          history: 14d
+          trends: 90d
+          value_type: UNSIGNED
+          units: '!сесии'
+          timeout: 20s
+          url: 'https://{HOST.CONN}/rest/ppp/active'
+          query_fields:
+            - name: service
+              value: l2tp
+            - name: .proplist
+              value: name
+          authtype: BASIC
+          username: '{$MT.API.USER}'
+          password: '{$MT.API.PASS}'
+          verify_peer: 'NO'
+          verify_host: 'NO'
+          preprocessing:
+            - type: JSONPATH
+              parameters:
+                - '$.length()'
+          tags:
+            - tag: component
+              value: vpn
+          triggers:
+            - uuid: 47cb4c01255948ef8ce74bce16b30494
+              expression: '(max(/SOC MikroTik L2TP/soc.l2tp.active,15m)-last(/SOC MikroTik L2TP/soc.l2tp.active))>=10'
+              name: 'Много L2TP сесии паднаха наведнъж на {HOST.NAME}'
+              priority: AVERAGE
+              description: 'Поне 10 L2TP клиента са се откачили за последните 15 минути.'
+              manual_close: 'YES'

@@ -1,0 +1,1392 @@
+{
+ "__inputs": [
+  {
+   "name": "DS_ZABBIX",
+   "label": "Zabbix",
+   "type": "datasource",
+   "pluginId": "alexanderzobnin-zabbix-datasource",
+   "pluginName": "Zabbix"
+  }
+ ],
+ "title": "SOC Monitor – Starlink флот",
+ "uid": "soc-starlink",
+ "tags": [
+  "soc",
+  "starlink",
+  "elcome"
+ ],
+ "timezone": "browser",
+ "editable": true,
+ "refresh": "1m",
+ "time": {
+  "from": "now-6h",
+  "to": "now"
+ },
+ "schemaVersion": 39,
+ "version": 3,
+ "panels": [
+  {
+   "type": "stat",
+   "title": "🟢 Онлайн",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "Флот: онлайн"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "displayName": " ",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#73BF69"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 44
+    }
+   },
+   "transformations": [],
+   "id": 1
+  },
+  {
+   "type": "stat",
+   "title": "🔴 Офлайн",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 4,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "Флот: офлайн"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "displayName": " ",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#F2495C"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 44
+    }
+   },
+   "transformations": [],
+   "id": 2
+  },
+  {
+   "type": "stat",
+   "title": "⚠ С предупреждения",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 8,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "Флот: с предупреждения"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "none",
+     "decimals": 0,
+     "displayName": " ",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#FF9830"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 44
+    }
+   },
+   "transformations": [],
+   "id": 3
+  },
+  {
+   "type": "stat",
+   "title": "⬇ Общо изтегляне",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 12,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "Флот: общо изтегляне"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Mbits",
+     "decimals": 1,
+     "displayName": " ",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#73BF69"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 44
+    }
+   },
+   "transformations": [],
+   "id": 4
+  },
+  {
+   "type": "stat",
+   "title": "⬆ Общо качване",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 16,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "Флот: общо качване"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "Mbits",
+     "decimals": 1,
+     "displayName": " ",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#5794F2"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 44
+    }
+   },
+   "transformations": [],
+   "id": 5
+  },
+  {
+   "type": "stat",
+   "title": "⏱ Средна латентност",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 20,
+    "y": 0,
+    "w": 4,
+    "h": 4
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "Флот: средна латентност"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "ms",
+     "decimals": 0,
+     "displayName": " ",
+     "color": {
+      "mode": "fixed",
+      "fixedColor": "#B877D9"
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "auto",
+    "textMode": "value",
+    "colorMode": "value",
+    "graphMode": "none",
+    "justifyMode": "center",
+    "wideLayout": true,
+    "showPercentChange": false,
+    "text": {
+     "valueSize": 44
+    }
+   },
+   "transformations": [],
+   "id": 6
+  },
+  {
+   "type": "bargauge",
+   "title": "📊 Потребление този месец (сбор от квотите)",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 4,
+    "w": 24,
+    "h": 3
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "Флот: % от квотата"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 100,
+     "decimals": 0,
+     "displayName": " ",
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#73BF69",
+        "value": null
+       },
+       {
+        "color": "#FADE2A",
+        "value": 80
+       },
+       {
+        "color": "#F2495C",
+        "value": 100
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "horizontal",
+    "displayMode": "lcd",
+    "valueMode": "color",
+    "namePlacement": "hidden",
+    "showUnfilled": true,
+    "sizing": "auto",
+    "text": {
+     "valueSize": 24
+    }
+   },
+   "transformations": [],
+   "id": 7
+  },
+  {
+   "type": "bargauge",
+   "title": "🔝 Топ 15 по % от квотата",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 0,
+    "y": 7,
+    "w": 10,
+    "h": 17
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/: % от квотата$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [
+      {
+       "def": {
+        "name": "top",
+        "category": "Filter",
+        "params": [
+         {
+          "name": "number",
+          "type": "int"
+         },
+         {
+          "name": "value",
+          "type": "string",
+          "options": [
+           "avg",
+           "min",
+           "max",
+           "last"
+          ]
+         }
+        ],
+        "defaultParams": [
+         5,
+         "avg"
+        ]
+       },
+       "params": [
+        15,
+        "avg"
+       ],
+       "text": "top(15, avg)",
+       "added": false
+      }
+     ],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "unit": "percent",
+     "min": 0,
+     "max": 150,
+     "decimals": 0,
+     "color": {
+      "mode": "thresholds"
+     },
+     "thresholds": {
+      "mode": "absolute",
+      "steps": [
+       {
+        "color": "#73BF69",
+        "value": null
+       },
+       {
+        "color": "#FADE2A",
+        "value": 80
+       },
+       {
+        "color": "#F2495C",
+        "value": 100
+       }
+      ]
+     }
+    },
+    "overrides": []
+   },
+   "options": {
+    "reduceOptions": {
+     "calcs": [
+      "lastNotNull"
+     ],
+     "fields": "",
+     "values": false
+    },
+    "orientation": "horizontal",
+    "displayMode": "gradient",
+    "valueMode": "color",
+    "namePlacement": "left",
+    "showUnfilled": true,
+    "sizing": "auto",
+    "minVizHeight": 14,
+    "maxVizHeight": 30,
+    "text": {
+     "titleSize": 13,
+     "valueSize": 15
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^ELC \\[(.+)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    }
+   ],
+   "id": 8
+  },
+  {
+   "type": "table",
+   "title": "🔴 Офлайн · без телеметрия от",
+   "datasource": {
+    "type": "alexanderzobnin-zabbix-datasource",
+    "uid": "${DS_ZABBIX}"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 7,
+    "w": 7,
+    "h": 10
+   },
+   "targets": [
+    {
+     "schema": 13,
+     "queryType": "0",
+     "refId": "A",
+     "datasource": {
+      "type": "alexanderzobnin-zabbix-datasource",
+      "uid": "${DS_ZABBIX}"
+     },
+     "group": {
+      "filter": "Starlink"
+     },
+     "host": {
+      "filter": "ELCOME Starlink"
+     },
+     "application": {
+      "filter": ""
+     },
+     "itemTag": {
+      "filter": ""
+     },
+     "item": {
+      "filter": "/: без телеметрия от$/"
+     },
+     "macro": {
+      "filter": ""
+     },
+     "functions": [],
+     "trigger": {
+      "filter": ""
+     },
+     "countTriggersBy": "",
+     "tags": {
+      "filter": ""
+     },
+     "proxy": {
+      "filter": ""
+     },
+     "textFilter": "",
+     "evaltype": "0",
+     "options": {
+      "showDisabledItems": false,
+      "skipEmptyValues": false,
+      "disableDataAlignment": false,
+      "useZabbixValueMapping": false,
+      "useTrends": "default",
+      "count": false
+     },
+     "table": {
+      "skipEmptyValues": false
+     },
+     "resultFormat": "time_series",
+     "itServiceFilter": "",
+     "slaFilter": "",
+     "itemids": ""
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "auto",
+      "cellOptions": {
+       "type": "auto"
+      }
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Кораб"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#D8D9DA"
+        }
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Стойност"
+      },
+      "properties": [
+       {
+        "id": "unit",
+        "value": "dtdurations"
+       },
+       {
+        "id": "decimals",
+        "value": 0
+       },
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "custom.width",
+        "value": 110
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "thresholds"
+        }
+       },
+       {
+        "id": "thresholds",
+        "value": {
+         "mode": "absolute",
+         "steps": [
+          {
+           "color": "#FF9830",
+           "value": null
+          },
+          {
+           "color": "#F2495C",
+           "value": 86400
+          },
+          {
+           "color": "#6E7178",
+           "value": 2592000
+          }
+         ]
+        }
+       },
+       {
+        "id": "mappings",
+        "value": [
+         {
+          "type": "range",
+          "options": {
+           "from": 999999000,
+           "to": 1000000000000.0,
+           "result": {
+            "text": "няма данни",
+            "color": "#6E7178",
+            "index": 0
+           }
+          }
+         }
+        ]
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "renameByRegex",
+     "options": {
+      "regex": "^ELC \\[(.+)\\]: .*$",
+      "renamePattern": "$1"
+     }
+    },
+    {
+     "id": "reduce",
+     "options": {
+      "mode": "seriesToRows",
+      "reducers": [
+       "lastNotNull"
+      ]
+     }
+    },
+    {
+     "id": "filterByValue",
+     "options": {
+      "type": "include",
+      "match": "any",
+      "filters": [
+       {
+        "fieldName": "Last *",
+        "config": {
+         "id": "greater",
+         "options": {
+          "value": 600
+         }
+        }
+       }
+      ]
+     }
+    },
+    {
+     "id": "sortBy",
+     "options": {
+      "sort": [
+       {
+        "field": "Last *",
+        "desc": false
+       }
+      ]
+     }
+    },
+    {
+     "id": "organize",
+     "options": {
+      "renameByName": {
+       "Field": "Кораб",
+       "Last *": "Стойност"
+      }
+     }
+    }
+   ],
+   "id": 9
+  },
+  {
+   "type": "table",
+   "title": "🚫 В държава без Starlink",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 10,
+    "y": 17,
+    "w": 7,
+    "h": 7
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "nonet",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "ship",
+       "text": "Кораб",
+       "type": "string"
+      },
+      {
+       "selector": "cname",
+       "text": "Държава",
+       "type": "string"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left",
+      "cellOptions": {
+       "type": "auto"
+      }
+     },
+     "noValue": "Няма – всички са с покритие ✅"
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Държава"
+      },
+      "properties": [
+       {
+        "id": "custom.align",
+        "value": "right"
+       },
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text"
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#F2495C"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [
+    {
+     "id": "organize",
+     "options": {
+      "indexByName": {
+       "Кораб": 0,
+       "Държава": 1
+      }
+     }
+    }
+   ],
+   "id": 10
+  },
+  {
+   "type": "table",
+   "title": "⚠ С предупреждения",
+   "datasource": {
+    "type": "yesoreyeram-infinity-datasource",
+    "uid": "soc-infinity"
+   },
+   "gridPos": {
+    "x": 17,
+    "y": 7,
+    "w": 7,
+    "h": 17
+   },
+   "targets": [
+    {
+     "refId": "A",
+     "datasource": {
+      "type": "yesoreyeram-infinity-datasource",
+      "uid": "soc-infinity"
+     },
+     "type": "json",
+     "source": "url",
+     "parser": "backend",
+     "format": "table",
+     "url": "http://127.0.0.1/soc/elcome-live.json",
+     "url_options": {
+      "method": "GET",
+      "data": ""
+     },
+     "root_selector": "ship_alerts",
+     "filters": [],
+     "computed_columns": [],
+     "columns": [
+      {
+       "selector": "ship",
+       "text": "Кораб",
+       "type": "string"
+      },
+      {
+       "selector": "alerts",
+       "text": "Какво",
+       "type": "string"
+      }
+     ]
+    }
+   ],
+   "fieldConfig": {
+    "defaults": {
+     "custom": {
+      "align": "left",
+      "cellOptions": {
+       "type": "auto",
+       "wrapText": true
+      }
+     }
+    },
+    "overrides": [
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Кораб"
+      },
+      "properties": [
+       {
+        "id": "custom.width",
+        "value": 120
+       }
+      ]
+     },
+     {
+      "matcher": {
+       "id": "byName",
+       "options": "Какво"
+      },
+      "properties": [
+       {
+        "id": "custom.cellOptions",
+        "value": {
+         "type": "color-text",
+         "wrapText": true
+        }
+       },
+       {
+        "id": "color",
+        "value": {
+         "mode": "fixed",
+         "fixedColor": "#FF9830"
+        }
+       }
+      ]
+     }
+    ]
+   },
+   "options": {
+    "showHeader": false,
+    "cellHeight": "sm",
+    "footer": {
+     "show": false
+    }
+   },
+   "transformations": [],
+   "id": 11
+  }
+ ],
+ "templating": {
+  "list": []
+ },
+ "annotations": {
+  "list": []
+ }
+}
